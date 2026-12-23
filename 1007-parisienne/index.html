@@ -116,15 +116,21 @@ tr.mid td{font-weight:700}
 .idea strong{font-size:23px;line-height:1.2;font-weight:750;color:var(--c)}
 .idea p{color:var(--soft);margin-top:4px}
 
-.docs{columns:2;column-gap:54px;margin:26px 0 0;padding:0;list-style:none}
-.docs li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4}
-.docs small{display:block;color:var(--soft);font-size:14.5px}
-.asks{margin:24px 0 0;padding-left:26px;font-size:20px;line-height:1.45;max-width:54ch}
-.asks li{padding:7px 0 7px 6px}
-.asks li::marker{color:var(--blue);font-weight:750}
+.lib td,.lib th{text-align:left;padding:13px 0 13px 16px;vertical-align:middle}
+.lib td:first-child,.lib th:first-child{padding-left:0;width:25%}
+.lib td:nth-child(2){width:33%}
+.lib td:last-child,.lib th:last-child{text-align:right;width:80px}
+.amt b{font-size:19px;white-space:nowrap}
+.amt i{display:block;height:9px;border-radius:0 4px 4px 0;background:#4a5863;width:var(--w);margin-bottom:5px}
+.pick .amt i{background:var(--blue)}
+.end{min-height:100vh;display:flex;align-items:center}
+.end .wrap{width:100%}
+.end h2{font-size:clamp(34px,6.2vw,66px);max-width:15ch}
+.end .big{margin-top:24px;font-size:clamp(19px,2.3vw,23px);line-height:1.45;max-width:48ch;color:var(--ink)}
+.handle{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:54px;border-top:1px solid var(--line)}
+.handle li{padding:14px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:600}
 .call{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.call a{display:inline-block;padding:14px 22px;border-radius:4px;font-weight:700;text-decoration:none;background:#0a84dd;color:#fff}
-.call a+a{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.call a{display:inline-block;padding:18px 30px;font-size:20px;border-radius:4px;font-weight:700;text-decoration:none;background:#0a84dd;color:#fff}
 .call a:hover{background:#0072c6}
 .sign{margin-top:40px;padding-bottom:30px}
 
@@ -147,7 +153,11 @@ tr.mid td{font-weight:700}
  .cash .col .bits i{height:14px;width:calc(var(--h)*.42%);margin:0;border-radius:0!important}
  .cash .col .n{display:block!important;grid-column:1/-1;color:var(--soft);font-size:15px;margin-top:6px}
  .idea{grid-template-columns:1fr;gap:6px}
- .docs{columns:1}
+ .handle{grid-template-columns:1fr}
+ .lib td,.lib th{padding-left:10px;font-size:15px}
+ .lib td:first-child,.lib th:first-child{width:24%}.lib td:nth-child(2){width:35%}
+ .lib td:last-child,.lib th:last-child{width:58px}
+ .amt b{font-size:17px}.lib small{font-size:13.5px}
  .step div{display:block}.step div b,.step div span{display:table;padding:0 6px 0 0}
 }
 @media (max-width:420px){.scale .tag{max-width:112px;font-size:13.5px}}
@@ -290,9 +300,8 @@ tr.mid td{font-weight:700}
         <tr><td>New roof<small>Peel and stick underlayment, permits, and a water diverter by the back stairs</small></td><td><a href="files/timberman-roof-quote.pdf" target="_blank" rel="noopener">Timberman</a></td><td>$15,275</td></tr>
         <tr><td>2.5 ton HVAC and all new ducts</td><td><a href="files/ohana-hvac-quote.pdf" target="_blank" rel="noopener">Ohana</a></td><td>$16,856</td></tr>
         <tr><td>Mold removal<small>Kitchen, dining room and garage</small></td><td><a href="files/element-mold-quote.pdf" target="_blank" rel="noopener">Element</a></td><td>$3,200</td></tr>
-        <tr><td>Deck boards, wet walls, drywall, back doors</td><td><a href="files/a-plus-repairs-quote.pdf" target="_blank" rel="noopener">Richard at A+</a></td><td>$4,625</td></tr>
-        <tr><td>Adjust and seal the front door</td><td><a href="files/valor-remodeling-quote.pdf" target="_blank" rel="noopener">Josh at Valor</a></td><td>$215</td></tr>
-        <tr><td>Gutters</td><td>The quote you got</td><td>$3,100</td></tr>
+        <tr><td>Deck boards, wet walls, drywall, all exterior doors<small>His $4,625 quote, plus $215 to adjust and seal the front door</small></td><td><a href="files/a-plus-repairs-quote.pdf" target="_blank" rel="noopener">Richard at A+</a></td><td>$4,840</td></tr>
+        <tr><td>New gutters<small>6 inch aluminum, quoted to you in December</small></td><td>Your gutter contractor</td><td>$3,100</td></tr>
         <tr><td>Rotten fascia and extra roof decking</td><td class="soft">My estimate</td><td>$2,075</td></tr>
         <tr><td>Asbestos test and mold clearance test</td><td class="soft">My estimate</td><td>$1,000</td></tr>
         <tr class="sum"><td>Total</td><td></td><td>$46,346</td></tr>
@@ -327,7 +336,7 @@ tr.mid td{font-weight:700}
   <p>About five months from your yes to closing. The crews still have to confirm their dates.</p>
   <div class="cal">
     <div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div>
-    <div class="step" style="--c:var(--purple)"><div><b>Insurance call, asbestos test, book the crews</b><span>Jan 4 to 15</span></div><i style="--s:2%;--w:7.5%"></i></div>
+    <div class="step" style="--c:var(--purple)"><div><b>Asbestos test, book the crews</b><span>Jan 4 to 15</span></div><i style="--s:2%;--w:7.5%"></i></div>
     <div class="step" style="--c:var(--blue)"><div><b>Roof, fascia, deck boards, doors</b><span>Jan 18 to 29</span></div><i style="--s:11.3%;--w:7.5%"></i></div>
     <div class="step" style="--c:var(--blue)"><div><b>Mold out, new ducts and HVAC in</b><span>Feb 1 to 19</span></div><i style="--s:20.5%;--w:12.6%"></i></div>
     <div class="step" style="--c:var(--blue)"><div><b>Mold clearance, drywall, paint</b><span>Feb 22 to Mar 5</span></div><i style="--s:34.4%;--w:7.5%"></i></div>
@@ -370,7 +379,6 @@ tr.mid td{font-weight:700}
   <p>Some of these lower the cost. Some just give you more time to pay it.</p>
   <div class="ideas">
     <div class="idea" style="--c:#4db8ff"><strong>$16,065 pushed to closing</strong><div><h3>Ask the roofer and HVAC company to split it</h3><p>Half when the work is done, half at closing through the title company. It doesn't lower the total, but you'd have until May for that half. Neither one has agreed yet, and Timberman's quote says payment is due when the job is done, so this is an ask.</p></div></div>
-    <div class="idea" style="--c:#3cc98a"><strong>Up to $8,125 saved</strong><div><h3>Negotiate the buyer's agent fee</h3><p>If the buyer covers their own agent, you keep that much more on a $325,000 sale.</p></div></div>
     <div class="idea" style="--c:#3cc98a"><strong>Up to $4,525 saved</strong><div><h3>Have Skyline match Timberman's roof</h3><p>Same scope, in writing. If they can do it for less, we use them. If not, Timberman has a price to compete with.</p></div></div>
     <div class="idea" style="--c:#3cc98a"><strong>Part of $2,300</strong><div><h3>Get credit for flashing you already paid for</h3><p>Janey Walters did the chimney and deck flashing in September. I'll ask the roofer to reuse what's good and take it off the price.</p></div></div>
     <div class="idea" style="--c:#3cc98a"><strong>About $3,400 not counted</strong><div><h3>Your loan balance keeps dropping</h3><p>The net sheets use today's balance. Five more payments bring it down, so your payoff should be lower than shown. Your escrow account was short $1,224 in December, which could use up some of that.</p></div></div>
@@ -383,35 +391,48 @@ tr.mid td{font-weight:700}
 <section>
  <div class="wrap">
   <h2>Every quote and report</h2>
-  <ul class="docs">
-    <li><a href="files/net-sheet-most-likely.pdf" target="_blank" rel="noopener">Net sheet, most likely</a><small>$325,000 sale, $5,317 back to you</small></li>
-    <li><a href="files/net-sheet-best-case.pdf" target="_blank" rel="noopener">Net sheet, best case</a><small>$340,000 sale, $27,916 back to you</small></li>
-    <li><a href="files/1007-value-report.pdf" target="_blank" rel="noopener">Value report</a><small>What it's worth after repairs</small></li>
-    <li><a href="files/timberman-roof-quote.pdf" target="_blank" rel="noopener">Timberman, roof</a><small>$15,275. My pick</small></li>
-    <li><a href="files/skyline-roof-quote.pdf" target="_blank" rel="noopener">Skyline, roof</a><small>$10,750</small></li>
-    <li><a href="files/ohana-hvac-quote.pdf" target="_blank" rel="noopener">Ohana, HVAC and ducts</a><small>$16,856 without the dehumidifier. My pick</small></li>
-    <li><a href="files/ohana-hvac-load-report.pdf" target="_blank" rel="noopener">Ohana, load report</a><small>What size AC the house needs</small></li>
-    <li><a href="files/lee-hvac-system-quote.pdf" target="_blank" rel="noopener">Lee, 3.5 ton system</a><small>$21,817</small></li>
-    <li><a href="files/lee-ducts-and-sheetrock-quote.pdf" target="_blank" rel="noopener">Lee, ducts and sheetrock</a><small>$43,632</small></li>
-    <li><a href="files/element-mold-quote.pdf" target="_blank" rel="noopener">Element, mold removal</a><small>$3,200. My pick</small></li>
-    <li><a href="files/a-plus-repairs-quote.pdf" target="_blank" rel="noopener">Richard at A+, repairs</a><small>$4,625. My pick</small></li>
-    <li><a href="files/a-plus-full-deck-and-doors-quote.pdf" target="_blank" rel="noopener">Richard at A+, full deck and new doors</a><small>$8,450. The full deck alone is $4,800, a good upgrade if you have extra</small></li>
-    <li><a href="files/valor-remodeling-quote.pdf" target="_blank" rel="noopener">Josh at Valor, remodeling</a><small>$44,669 for everything, including five new doors</small></li>
-  </ul>
+  <h3 class="gap">My numbers</h3>
+  <table class="lib">
+    <thead><tr><th>Report</th><th>What it shows</th><th>Amount</th><th>PDF</th></tr></thead>
+    <tbody>
+        <tr><td><b>Net sheet, most likely</b></td><td>Back to you on a $325,000 sale</td><td class="amt"><b>$5,317</b></td><td><a href="files/net-sheet-most-likely.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td><b>Net sheet, best case</b></td><td>Back to you on a $340,000 sale</td><td class="amt"><b>$27,916</b></td><td><a href="files/net-sheet-best-case.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td><b>Value report</b></td><td>What it's worth after repairs</td><td class="amt"><b>$332,600</b></td><td><a href="files/1007-value-report.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+    </tbody>
+  </table>
+  <h3 class="gap">Contractor quotes</h3>
+  <table class="lib quotes">
+    <thead><tr><th>Work</th><th>Company</th><th>Amount</th><th>PDF</th></tr></thead>
+    <tbody>
+        <tr class="pick"><td>Roof</td><td><b>Timberman</b><small>My pick</small></td><td class="amt"><i style="--w:23.3%"></i><b>$15,275</b></td><td><a href="files/timberman-roof-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>Roof</td><td><b>Skyline</b><small>Less included</small></td><td class="amt"><i style="--w:16.4%"></i><b>$10,750</b></td><td><a href="files/skyline-roof-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr class="pick"><td>HVAC and ducts</td><td><b>Ohana</b><small>My pick. 2.5 ton, the right size</small></td><td class="amt"><i style="--w:25.8%"></i><b>$16,856</b></td><td><a href="files/ohana-hvac-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>HVAC and ducts</td><td><b>Lee</b><small>3.5 ton, too big. Includes sheetrock</small></td><td class="amt"><i style="--w:100%"></i><b>$65,449</b></td><td><a href="files/lee-hvac-system-quote.pdf" target="_blank" rel="noopener">System</a><br><a href="files/lee-ducts-and-sheetrock-quote.pdf" target="_blank" rel="noopener">Ducts</a></td></tr>
+        <tr class="pick"><td>Mold removal</td><td><b>Element</b><small>My pick</small></td><td class="amt"><i style="--w:4.9%"></i><b>$3,200</b></td><td><a href="files/element-mold-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr class="pick"><td>Repairs</td><td><b>Richard at A+</b><small>My pick. Front door adds $215</small></td><td class="amt"><i style="--w:7.1%"></i><b>$4,625</b></td><td><a href="files/a-plus-repairs-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr><td>Full deck and new doors</td><td><b>Richard at A+</b><small>Optional. The full deck alone is $4,800</small></td><td class="amt"><i style="--w:12.9%"></i><b>$8,450</b></td><td><a href="files/a-plus-full-deck-and-doors-quote.pdf" target="_blank" rel="noopener">Open</a></td></tr>
+        <tr class="pick"><td>Gutters</td><td><b>Your gutter contractor</b><small>6 inch aluminum, quoted to you</small></td><td class="amt"><i style="--w:4.7%"></i><b>$3,100</b></td><td><span class="soft">No PDF</span></td></tr>
+    </tbody>
+  </table>
+  <p class="soft" style="margin-top:16px">Blue is who I'd use. Ohana also ran the <a href="files/ohana-hvac-load-report.pdf" target="_blank" rel="noopener">load report</a> that shows what size AC the house needs.</p>
  </div>
 </section>
 
-<section>
+<section class="end">
  <div class="wrap">
-  <h2>What I need from you</h2>
-  <ol class="asks">
-    <li>Are you both good with fixing it and selling?</li>
-    <li>How much can you put in, and by when? January and February come to about $47,000.</li>
-    <li>Call New American Funding and ask what it takes for a buyer to take over your loan.</li>
-  </ol>
-  <p style="margin-top:22px">I'll handle the crews, the schedule and the sale. Nothing gets approved until you both say yes.</p>
-  <div class="call"><a href="tel:+18507970627">Call 850-797-0627</a><a href="mailto:todd@toddrocks.com">Email Todd</a></div>
-  <div class="who sign"><img src="img/todd.jpg" alt=""><div><b>Todd Siegrist</b>Real Estate Strategist, Dalton Wade Real Estate Group</div></div>
+  <h2>This is a hard one. We'll get through it.</h2>
+  <p class="big">You've already put a lot of money and stress into this house, and you're doing it from Virginia. You don't have to run it anymore. I'll manage the whole thing from here.</p>
+  <ul class="handle">
+    <li>Hire and schedule the crews</li>
+    <li>Check the work before anyone gets paid</li>
+    <li>Keep the budget and show you every bill</li>
+    <li>Send you photos and an update every week</li>
+    <li>Get it cleaned, photographed and listed</li>
+    <li>Handle the offers all the way to closing</li>
+  </ul>
+  <p class="big">You make the big decisions. I'll do the rest.</p>
+  <div class="call"><a href="tel:+18507970627">Let's get started</a></div>
+  <div class="who sign"><img src="img/todd.jpg" alt=""><div><b>Todd Siegrist</b>850-797-0627<br>Real Estate Strategist, Dalton Wade Real Estate Group</div></div>
  </div>
 </section>
 </body>
